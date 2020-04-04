@@ -1,0 +1,1 @@
+Make writing queries easier and faster!
