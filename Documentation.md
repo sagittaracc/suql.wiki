@@ -62,11 +62,7 @@ group by groups.name
 ### JOIN
 **SuQL**
 ```
-users {*}
-
-user_group {
-  user_id.join(users.id)
-}
+user_group {}
 
 groups {
   id.join(user_group.group_id),
@@ -77,8 +73,6 @@ groups {
 **SQL**
 ```sql
 select
-  users.*,
-  user_group.user_id,
   groups.id,
   groups.name as gname,
   count(groups.name) as cnt
