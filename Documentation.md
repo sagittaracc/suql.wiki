@@ -76,8 +76,7 @@ select
   groups.id,
   groups.name as gname,
   count(groups.name) as cnt
-from users
-inner join user_group on user_group.user_id = users.id
+from user_group
 inner join groups on groups.id = user_group.group_id
 group by groups.name
 ```
