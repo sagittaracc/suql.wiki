@@ -30,7 +30,7 @@ from users
 users {
   id@uid,
   name@uname
-} ~ uid > 5 and uname <> 'admin';
+} [uid > 5 and uname <> 'admin'];
 ```
 **SQL**
 ```sql
@@ -65,11 +65,14 @@ group by groups.name
 users {
   id@uid
 }
-[uid <--> user_id]
-user_group {}
-[group_id <--> gid]
+
+user_group {
+  user_id@ug_uid.join(uid),
+  group_id@ug_gid
+}
+
 groups {
-  id@gid,
+  id@gid.join(ug_gid),
   name@gname,
   name@cnt.group.count
 };
@@ -78,12 +81,14 @@ groups {
 ```sql
 select
   users.id as uid,
+  user_group.user_id as ug_uid,
+  user_group.group_id as ug_gid,
   groups.id as gid,
   groups.name as gname,
   count(groups.name) as cnt
 from users
-inner join user_group on users.id = user_id
-inner join groups on group_id = groups.id
+inner join user_group on user_group.user_id = users.id
+inner join groups on groups.id = user_group.group_id
 group by groups.name
 ```
 ***
@@ -109,15 +114,17 @@ order by users.name desc, users.id asc
 ```
 #t1 = users {
   id@uid
-} ~ uid > 1
-[uid <--> user_id]
-user_group {}
-[group_id <--> gid]
+} [uid > 1]
+
+user_group {
+  user_id@ug_uid.join(users.id)
+}
+
 groups {
-  id@gid,
+  id@gid.join(user_group.group_id),
   name@gname,
   name@cnt.group.count
-} ~ gid > 2;
+} [gid > 2];
 
 t1 {
   gname,
@@ -132,12 +139,13 @@ select
 from (
   select
     users.id as uid,
-	groups.id as gid,
-	groups.name as gname,
-	count(groups.name) as cnt
+    user_group.user_id as ug_uid,
+    groups.id as gid,
+    groups.name as gname,
+    count(groups.name) as cnt
   from users
-  inner join user_group on users.id = user_id
-  inner join groups on group_id = groups.id
+  inner join user_group on user_group.user_id = users.id
+  inner join groups on groups.id = user_group.group_id
   where users.id > 1 and groups.id > 2
   group by groups.name
 ) t1
@@ -149,11 +157,13 @@ from (
 users {
   id@uid
 }
-[uid <--> user_id]
-user_group {}
-[group_id <--> gid]
+
+user_group {
+  user_id@ug_uid.join(uid)
+}
+
 groups {
-  id@gid,
+  id@gid.join(user_group.group_id),
   name@uname.group('admin'),
   name@cnt.count
 };
@@ -162,12 +172,13 @@ groups {
 ```sql
 select
   users.id as uid,
+  user_group.user_id as ug_uid,
   groups.id as gid,
   groups.name as uname,
   count(groups.name) as cnt
 from users
-inner join user_group on users.id = user_id
-inner join groups on group_id = groups.id
+inner join user_group on user_group.user_id = users.id
+inner join groups on groups.id = user_group.group_id
 group by groups.name
 having uname = 'admin'
 ```
