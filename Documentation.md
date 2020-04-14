@@ -26,11 +26,12 @@ from users
 ***
 ### WHERE
 **SuQL**
+Get only the users with even id's
 ```
 users {
   id@uid,
   name@uname
-} [uid > 5 and uname <> 'admin'];
+} [uid % 2 = 0];
 ```
 **SQL**
 ```sql
@@ -39,7 +40,7 @@ select
   users.name as uname
 from users
 where
-  users.id > 5 and users.name <> 'admin'
+  users.id % 2 = 0
 ```
 ***
 ### GROUP
