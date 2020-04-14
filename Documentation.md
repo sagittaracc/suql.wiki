@@ -26,7 +26,7 @@ from users
 ***
 ### WHERE
 **SuQL**
-Get only the users with even id's
+> Get only the users with even id's
 ```
 users {
   id@uid,
