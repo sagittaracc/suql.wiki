@@ -154,8 +154,8 @@ allGroupsCount {
 
 
 
-## ORDER
-Чтобы отсортировать по полю, необходимо задать для этого поля модификатор `asc` - сортировка по возрастанию, `desc` - сортировка по убыванию
+## Sorting Data
+Apply the sort modifier to the field you want to sort by. `asc` for ascending, `desc` for descending.
 ```
 users {
   id,
