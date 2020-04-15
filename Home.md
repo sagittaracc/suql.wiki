@@ -1,1 +1,1 @@
-Welcome to the suql wiki!
+# Язык SuQL
