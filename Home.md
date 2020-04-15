@@ -102,9 +102,9 @@ groups {
 
 
 
-## GROUP
-Чтобы сгруппировать по полю необходимо использовать модификатор `group`.
-> Пример: Сколько админов в базе? Используем также модификатор count, чтобы вычислить количество.
+## Grouping Data
+To group rows into groups, you use the `group` modifier.
+> Example: How many admins? Use the count modifier to calc the exact number.
 ```
 users {
   id@u_id
