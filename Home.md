@@ -59,9 +59,10 @@ users {
 
 
 
-## Условие WHERE
-Задайте условие WHERE в квадратных скобках сразу после описания запроса таблицы. Синтаксис здесь такой же как и в секции WHERE стандартного SQL.
-> Пример: Получить всех пользователей с четными id's
+## Filtering Data
+To select certain rows from a table, put a condition in square brackets right after the querying data clause.
+The condition syntax is the same as in the SQL WHERE clause.
+> Example: Get all the users with even id's
 ```
 users {
   id@u_id,
