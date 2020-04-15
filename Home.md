@@ -175,6 +175,6 @@ users {
 
 SuQL is all about modifiers. They already replace standart SQL clauses such as `WHERE`, `GROUP`, `JOIN`, `ORDER` etc and SQL functions.
 
-More than that, you can develope your own modifiers.
+More than that, you can develop your own modifiers.
 
 [Learn more about modifiers.](https://github.com/sagittaracc/suql/wiki/Modifiers)
