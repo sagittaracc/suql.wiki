@@ -171,10 +171,10 @@ users {
 
 
 
-## Заключение
+## Conclusion
 
-Язык SuQL основан на принципах работы модификаторов. Они реализуют стандартные SQL конструкции (WHERE, GROUP, JOIN, ORDER etc.), а также SQL функции.
+SuQL is all about modifiers. They already replace standart SQL clauses such as `WHERE`, `GROUP`, `JOIN`, `ORDER` etc and SQL functions.
 
-SuQL позволяет создавать новые модификаторы и прописывать для них логику.
+More than that, you can develope your own modifiers.
 
-[Узнать больше про принципы работы модификаторов.](https://github.com/sagittaracc/suql/wiki/Modifiers)
+[Learn more about modifiers.](https://github.com/sagittaracc/suql/wiki/Modifiers)
