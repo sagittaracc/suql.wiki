@@ -1,5 +1,4 @@
-# SuQL Syntax
-## Sample Database
+# Sample Database
 ### users
 |id   |name   |registration   |
 |---|---|---|
@@ -23,6 +22,7 @@
 
 
 
+# SuQL Syntax
 ## Запрос таблицы
 ### Все поля
 ```
