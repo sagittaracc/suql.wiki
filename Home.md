@@ -42,7 +42,8 @@ Use the asterisk to query data from all columns of a table.
 ```
 users {*};
 ```
-### Определенные поля с заданием псевдонимов
+
+Use aliases to give a column a temporary name.
 ```
 users {
   id@u_id,
