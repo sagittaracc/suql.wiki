@@ -121,3 +121,31 @@ groups {
 |u_id   |user_id   |g_id   |g_name   |count   |
 |---|---|---|---|---|
 |1   |1   |1   |admin   |3   |
+
+
+
+## Вложенные запросы
+Для вложенных запросов используются переменные. Переменная должна начинаться с символа `#`
+```
+#allGroupsCount = users {
+  id@u_id
+}
+
+user_group {
+  user_id.join(u_id)
+}
+
+groups {
+  id@g_id.join(user_group.group_id),
+  name@g_name,
+  name@count.group.count
+};
+
+allGroupsCount {
+  g_name,
+  count
+} [g_name = 'admin'];
+```
+|g_name   |count   |
+|---|---|
+|admin   |3   |
