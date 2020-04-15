@@ -23,7 +23,7 @@
 
 
 # SuQL Syntax
-## Запрос таблицы
+## Querying Data
 ### Все поля
 ```
 users {*};
