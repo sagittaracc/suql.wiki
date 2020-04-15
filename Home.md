@@ -37,6 +37,7 @@ users {
 |2   |Alex   |
 |3   |Vlad   |
 |4   |Den   |
+
 Use the asterisk to query data from all columns of a table.
 ```
 users {*};
