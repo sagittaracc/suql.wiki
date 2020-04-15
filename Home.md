@@ -126,8 +126,8 @@ groups {
 
 
 
-## Вложенные запросы
-Для вложенных запросов используются переменные. Переменная должна начинаться с символа решетки `#`
+## Nested Queries
+Use variables for nested queries. A variable should start with the `#`
 ```
 #allGroupsCount = users {
   id@u_id
