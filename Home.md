@@ -97,3 +97,27 @@ groups {
 |2   |2   |1   |admin   |
 |3   |3   |1   |admin   |
 |4   |4   |2   |user   |
+
+
+
+## GROUP
+Чтобы сгруппировать по полю необходимо использовать модификатор `group`.
+> Пример: Сколько админов в базе. Используем также модификатор count, чтобы вычислить количество.
+```
+users {
+  id@u_id
+}
+
+user_group {
+  user_id.join(u_id)
+}
+
+groups {
+  id@g_id.join(user_group.group_id),
+  name@g_name,
+  name@count.group.count
+} [g_name = 'admin'];
+```
+|u_id   |user_id   |g_id   |g_name   |count   |
+|---|---|---|---|---|
+|1   |1   |1   |admin   |3   |
