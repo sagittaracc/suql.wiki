@@ -76,9 +76,9 @@ users {
 
 
 
-## JOIN
-Чтобы сцепить две или более таблиц вместе, необходимо использовать модификатор `join` для поля таблицы которую мы сцепляем, и передать в качестве параметра поле таблицы с которой сцепляем.
-> Пример: Сцепим все три таблицы и посмотрим сколько админов в базе
+## Joining Multiple Tables
+To join multiple tables together, you use the `join` modifier. Link two tables by a relationship between two columns. One of them you apply the `join` modifier to and another you pass as a parameter.
+> Example: Link all three tables together to see how many admins we have.
 ```
 users {
   id@u_id
