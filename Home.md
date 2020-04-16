@@ -156,7 +156,7 @@ allGroupsCount {
 
 ## Sorting Data
 Apply the sort modifier to the field you want to sort by. `asc` for ascending, `desc` for descending.
-```
+<pre>
 users {}
 
 user_group {
@@ -166,9 +166,9 @@ user_group {
 groups {
   id.join(user_group.group_id),
   name@gname,
-  name@count.group.count.asc
+  name@count.group.count.<b>asc</b>
 };
-```
+</pre>
 | user_id | id | gname | count |
 |---------|----|-------|-------|
 | 4       | 2  | user  | 1     |
