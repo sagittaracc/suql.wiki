@@ -117,7 +117,7 @@ user_group {
 groups {
   id@g_id.join(user_group.group_id),
   name@g_name,
-  name@count.<b>group</b>.<b>count</b>
+  name@count.<b>group</b>.count
 } [g_name = 'admin'];
 </pre>
 |u_id   |user_id   |g_id   |g_name   |count   |
