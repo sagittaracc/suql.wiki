@@ -44,12 +44,12 @@ users {*};
 ```
 
 Use aliases to give a column a temporary name.
-```
+<pre>
 users {
-  id@u_id,
-  name@u_name
+  id@<b>u_id</b>,
+  name@<b>u_name</b>
 };
-```
+</pre>
 |u_id   |u_name   |
 |---|---|
 |1   |Yuriy   |
@@ -63,12 +63,12 @@ users {
 To select certain rows from a table, put a condition in square brackets right after the querying data clause.
 The condition syntax is the same as in the SQL WHERE clause.
 > Example: Get all the users with even id's
-```
+<pre>
 users {
   id@u_id,
   name@u_name
-} [u_id % 2 = 0];
-```
+} <b>[u_id % 2 = 0]</b>;
+</pre>
 |u_id   |u_name   |
 |---|---|
 |2   |Alex   |
@@ -79,20 +79,20 @@ users {
 ## Joining Multiple Tables
 To join multiple tables together, you use the `join` modifier. Link two tables by a relationship between two columns. One of them you apply the `join` modifier to and another you pass as a parameter.
 > Example: Link all three tables together to see how many admins we have.
-```
+<pre>
 users {
   id@u_id
 }
 
 user_group {
-  user_id.join(u_id)
+  user_id.<b>join</b>(u_id)
 }
 
 groups {
-  id@g_id.join(user_group.group_id),
+  id@g_id.<b>join</b>(user_group.group_id),
   name@g_name
 };
-```
+</pre>
 |u_id   |user_id   |g_id   |g_name   |
 |---|---|---|---|
 |1   |1   |1   |admin   |
@@ -105,7 +105,7 @@ groups {
 ## Grouping Data
 To group rows into groups, you use the `group` modifier.
 > Example: How many admins? Use the count modifier to calc the exact number.
-```
+<pre>
 users {
   id@u_id
 }
@@ -117,9 +117,9 @@ user_group {
 groups {
   id@g_id.join(user_group.group_id),
   name@g_name,
-  name@count.group.count
+  name@count.<b>group</b>.<b>count</b>
 } [g_name = 'admin'];
-```
+</pre>
 |u_id   |user_id   |g_id   |g_name   |count   |
 |---|---|---|---|---|
 |1   |1   |1   |admin   |3   |
