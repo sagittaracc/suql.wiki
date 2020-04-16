@@ -128,8 +128,8 @@ groups {
 
 ## Nested Queries
 Use variables for nested queries. A variable should start with the `#`
-```
-#allGroupsCount = users {
+<pre>
+<b>#allGroupsCount</b> = users {
   id@u_id
 }
 
@@ -143,11 +143,11 @@ groups {
   name@count.group.count
 };
 
-allGroupsCount {
+<b>allGroupsCount</b> {
   g_name,
   count
 } [g_name = 'admin'];
-```
+</pre>
 |g_name   |count   |
 |---|---|
 |admin   |3   |
