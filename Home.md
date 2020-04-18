@@ -73,6 +73,7 @@ users {
 |---|---|
 |2   |Alex   |
 |4   |Den   |
+
 To retrieve a portion of rows, put `offset` and `limit` in square brackets right after the querying data clause.
 > Example: Get the first two users
 <pre>
