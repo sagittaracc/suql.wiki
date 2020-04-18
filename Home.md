@@ -84,6 +84,14 @@ users {*} <b>[0, 2]</b>;
 | 1  | Yuriy | 2019-12-10 10:03:16 |
 | 2  | Alex  | 2020-04-08 10:03:16 |
 
+To remove duplicates from a result set, you use the distinct modifier as follows:
+> Example: Get uniques users names
+<pre>
+users.<b>distinct</b> {
+  name
+};
+</pre>
+
 
 ## Joining Multiple Tables
 To join multiple tables together, you use the `join` modifier. Link two tables by a relationship between two columns. One of them you apply the `join` modifier to and another you pass as a parameter.
