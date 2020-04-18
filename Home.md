@@ -60,20 +60,28 @@ users {
 
 
 ## Filtering Data
-To select certain rows from a table, put a condition in square brackets right after the querying data clause.
+To select certain rows from a table, put a condition in curly brackets right after the querying data clause.
 The condition syntax is the same as in the SQL WHERE clause.
 > Example: Get all the users with even id's
 <pre>
 users {
   id@u_id,
   name@u_name
-} <b>[u_id % 2 = 0]</b>;
+} <b>~ {u_id % 2 = 0}</b>;
 </pre>
 |u_id   |u_name   |
 |---|---|
 |2   |Alex   |
 |4   |Den   |
-
+To retrieve a portion of rows, put `offset` and `limit` in square brackets right after the querying data clause.
+> Example: Get the first two users
+<pre>
+users {*} [0, 2];
+</pre>
+| id | name  | registration        |
+|----|-------|---------------------|
+| 1  | Yuriy | 2019-12-10 10:03:16 |
+| 2  | Alex  | 2020-04-08 10:03:16 |
 
 
 ## Joining Multiple Tables
@@ -118,7 +126,7 @@ groups {
   id@g_id.join(user_group.group_id),
   name@g_name,
   name@count.<b>group</b>.count
-} [g_name = 'admin'];
+} ~ {g_name = 'admin'};
 </pre>
 |u_id   |user_id   |g_id   |g_name   |count   |
 |---|---|---|---|---|
@@ -146,7 +154,7 @@ groups {
 <b>allGroupsCount</b> {
   g_name,
   count
-} [g_name = 'admin'];
+} ~ {g_name = 'admin'};
 </pre>
 |g_name   |count   |
 |---|---|
