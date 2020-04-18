@@ -77,7 +77,7 @@ users {
 To retrieve a portion of rows, put `offset` and `limit` in square brackets right after the querying data clause.
 > Example: Get the first two users
 <pre>
-users {*} [0, 2];
+users {*} <b>[0, 2]</b>;
 </pre>
 | id | name  | registration        |
 |----|-------|---------------------|
