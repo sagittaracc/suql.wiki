@@ -194,8 +194,7 @@ groups {
 
 
 ## CASE Expression
-You can create SQL CASE Expressions by using custom modifiers.
-See an example.
+You can create SQL CASE Expressions by using custom modifiers. See [an example](https://github.com/sagittaracc/suql/wiki/Modifiers#case-expression-as-a-custom-modifier).
 
 
 
