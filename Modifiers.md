@@ -1,6 +1,6 @@
 # Modifiers
 To develop your own modifiers:
-1. Include dist/suql.phar in your project
+1. Include `dist/suql.phar` in your project
 2. Define the `SQLModifier` class that has to be extended from the `SQLBaseModifier` class.
 3. Define a public static function with the `mod_` prefix and then the name of the modifier.
 > Example: Define a standart SQL function `min`
