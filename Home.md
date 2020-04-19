@@ -193,6 +193,12 @@ groups {
 
 
 
+## CASE Expression
+You can create SQL CASE Expressions by using custom modifiers.
+See an example.
+
+
+
 ## Conclusion
 
 SuQL is all about modifiers. They already replace standart SQL clauses such as `WHERE`, `GROUP`, `JOIN`, `ORDER` etc and SQL functions.
