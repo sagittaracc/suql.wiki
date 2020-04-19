@@ -21,3 +21,34 @@ users{
 | firstReg            |
 |---------------------|
 | 2019-06-12 10:03:16 |
+
+
+
+## CASE Expression as a custom modifier
+> Example: Show groups permissions depends on the group name.
+```php
+class SQLModifier extends SQLBaseModifier
+{
+  // ...
+  public static function mod_permission(&$queryObject, $field) {
+    parent::mod_case([
+      "$ = 'admin'" => "'can do everything'",
+      "$ = 'user'"  => "'can read only'",
+      'default'     => "'can do nothing'",
+    ], $queryObject, $field);
+  }
+  // ...
+}
+```
+<pre>
+groups {
+  id,
+  name,
+  name@permission.<b>permission</b>
+};
+</pre>
+| id | name  | permission        |
+|----|-------|-------------------|
+| 1  | admin | can do everything |
+| 2  | user  | can read only     |
+| 3  | guest | can do nothing    |
