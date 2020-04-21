@@ -74,6 +74,7 @@ users {
 |2   |Alex   |
 |4   |Den   |
 
+You also can use nested queries this clause.
 > Example: Get all the users who do not belong to any groups
 <pre>
 <b>#users_belong_to_any_group</b> = user_group.distinct {user_id};
