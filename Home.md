@@ -74,6 +74,15 @@ users {
 |2   |Alex   |
 |4   |Den   |
 
+> Example: Get all the users who do not belong to any groups
+<pre>
+<b>#users_belong_to_any_group</b> = user_group.distinct {user_id};
+
+users {
+  name
+} ~ {users.id not in <b>#users_belong_to_any_group</b>};
+</pre>
+
 To retrieve a portion of rows, put `offset` and `limit` in square brackets right after the querying data clause.
 > Example: Get the first two users
 <pre>
