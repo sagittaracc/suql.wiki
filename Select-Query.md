@@ -1,17 +1,18 @@
+### Select all the fields
 ```php
 User::find()->getRawSql();
 ```
 ```sql
 select * from users
 ```
-
+### Select specific fields
 ```php
 User::find()->select(['id', 'name'])->getRawSql();
 ```
 ```sql
 select users.id, users.name from users
 ```
-
+### Aliases for the fields
 ```php
 User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
 ```
