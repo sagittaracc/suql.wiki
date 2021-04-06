@@ -2,7 +2,7 @@
 ```php
 User::find()->join(UserGroup::class)
             ->join(Group::class)
-            ->getRawSql()
+            ->getRawSql();
 
 // select * from users
 // inner join user_group on users.id = user_group.user_id
@@ -11,7 +11,7 @@ User::find()->join(UserGroup::class)
 
 ### Join with a View
 ```php
-User::find()->join(UserGroupView::class)->getRawSql()
+User::find()->join(UserGroupView::class)->getRawSql();
 
 // select * from users
 // inner join (
