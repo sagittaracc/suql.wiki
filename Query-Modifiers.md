@@ -1,3 +1,4 @@
+### Using the group modifier to group by
 ```php
 User::find()->join(UserGroup::class)
             ->join(Group::class)
@@ -16,4 +17,44 @@ from users
 inner join user_group on users.id = user_group.user_id
 inner join groups on user_group.group_id = groups.id
 group by groups.name
+```
+### Using the where modifier to filter the data
+```php
+User::find()
+        ->field('id', [
+            'where' => ['$ mod 2 = 0']
+        ])
+        ->field(['name' => 'userName'])
+        ->getRawSql();
+```
+```sql
+select
+    users.id,
+    users.name as userName
+from users
+where users.id mod 2 = 0
+```
+### Using the filter modifier which filters data if it's not null
+```php
+User::find()
+        ->field('name', [
+          'filter' => ['like', 'yuriy']
+        ])
+        ->getRawSql();
+```
+```sql
+select
+    users.name
+from users
+where users.name like '%yuriy%'
+```
+```php
+User::find()
+        ->field('name', [
+          'filter' => ['like', null]
+        ])
+        ->getRawSql();
+```
+```sql
+select users.name from users
 ```
