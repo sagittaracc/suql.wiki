@@ -1,4 +1,3 @@
-### Model
 ```php
 namespace app\model;
 
