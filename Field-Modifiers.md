@@ -4,8 +4,8 @@ User::find()->join(UserGroup::class)
             ->join(Group::class)
                 ->field('name')
                 ->field(['name' => 'count'], [
-                    'group' => [],
-                    'count' => [],
+                    'group',
+                    'count',
                 ])
                 ->getRawSql();
 ```
