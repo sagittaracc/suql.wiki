@@ -8,5 +8,5 @@ User::find()
 ```sql
 select max(users.id) from users
 ```
-[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
-[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
+[< Prev](https://github.com/sagittaracc/suql/wiki/Order-Data)
+[Next >](https://github.com/sagittaracc/suql/wiki/Extend-SuQL)
