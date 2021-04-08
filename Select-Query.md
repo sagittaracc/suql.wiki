@@ -19,3 +19,4 @@ User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
 ```sql
 select users.id as uid, users.name as uname from users
 ```
+### [Next >](https://github.com/sagittaracc/suql/wiki/Join-Query)
