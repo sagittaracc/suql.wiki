@@ -17,3 +17,5 @@ class Product extends PDOSuQL
 ```php
 Product::find()->fetch();
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
+[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
