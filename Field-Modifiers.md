@@ -58,3 +58,5 @@ User::find()
 ```sql
 select users.name from users
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
+[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
