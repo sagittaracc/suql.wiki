@@ -13,5 +13,5 @@ select
 from users
 order by users.id asc
 ```
-[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
-[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
+[< Prev](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
+[Next >](https://github.com/sagittaracc/suql/wiki/Functions)
