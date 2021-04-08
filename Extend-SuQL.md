@@ -57,3 +57,5 @@ User::find()->field(['name' => 'user_name'], [
 ```sql
 select CONCAT(UCASE(LEFT(users.name, 1)), SUBSTRING(users.name, 2)) as user_name from users
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
+[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
