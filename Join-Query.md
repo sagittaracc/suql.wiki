@@ -22,3 +22,5 @@ inner join (
   inner join groups on user_group.group_id = groups.id
 ) app_model_UserGroupView on users.id = app_model_UserGroupView.user_id
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Select-Query)
+[Next >](https://github.com/sagittaracc/suql/wiki/Use-Views)
