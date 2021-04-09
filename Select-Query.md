@@ -19,4 +19,17 @@ User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
 ```sql
 select users.id as uid, users.name as uname from users
 ```
+### Select raw expressions
+```php
+RawSuQL::find()->field('2 * 2')->getRawSql();
+```
+```sql
+select 2 * 2
+```
+```php
+User::find()->field('id')->field('2 * 2')->getRawSql();
+```
+```sql
+select users.id, 2 * 2 from users
+```
 [Next >](https://github.com/sagittaracc/suql/wiki/Join-Query)
