@@ -57,6 +57,9 @@ class Files extends \SuQL
 
   public function getDistribList()
   {
+    /**
+     * the `distrib` and `distrib_caption` modifiers we are going to define below
+     */
     $this->field(['type' => 'version'], ['distrib'])
          ->field(['type' => 'caption'], ['distrib_caption']);
 
@@ -65,6 +68,10 @@ class Files extends \SuQL
 
   public function getUniqueStatistic()
   {
+    /**
+     * Here we use the build-in modifiers `group` and `count` to calc the number of downloads for each file
+     * This is basically group by `fileId` and using the sql function `count`
+     */
     $this->join(UniqueStatistic::class)
            ->field(['fileId' => 'cnt'], ['group', 'count']);
   }
