@@ -27,7 +27,7 @@ RawSuQL::find()->field('2 * 2')->getRawSql();
 select 2 * 2
 ```
 ```php
-User::find()->field('id')->field('2 * 2')->getRawSql();
+User::find()->field('id')->raw('2 * 2')->getRawSql();
 ```
 ```sql
 select users.id, 2 * 2 from users
