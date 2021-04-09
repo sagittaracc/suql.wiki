@@ -1,7 +1,6 @@
 This is what the real live example looks like:
 ```php
 Files::find()
-    ->raw("'project' as filter")
     ->field(['type' => 'version'], ['distrib'])
     ->field(['type' => 'caption'], ['distrib_caption'])
     ->field(['id' => 'cnt'], ['group', 'count'])
@@ -11,7 +10,6 @@ Files::find()
 Now you might wonder what it's doing. Well, it's just unique statistic of downloaded files. The pure sql of it would be like this:
 ```sql
 SELECT
-  'project' AS filter,
   files.type AS version,
   CASE
     WHEN files.type = 'stable_distrib' THEN 'Стабильный дистрибутив'
@@ -131,7 +129,6 @@ Files::find()
 Now to get the actual numbers of downloaded files we have to group by the file's id field and calc the count by using the build-in modifiers ```group``` and ```count``` like this:
 ```php
 Files::find()
-    ->raw("'project' as filter")
     ->field(['type' => 'version'], ['distrib'])
     ->field(['type' => 'caption'], ['distrib_caption'])
     ->field(['id' => 'cnt'], ['group', 'count'])
