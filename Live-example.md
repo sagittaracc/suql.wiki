@@ -1,11 +1,9 @@
 This is what the real live example looks like:
 ```php
 Files::find()
-    ->field(['type' => 'version'], ['distrib'])
-    ->field(['type' => 'caption'], ['distrib_caption'])
-    ->field(['id' => 'cnt'], ['group', 'count'])
-  ->join(UniqueStatistic::class)
-  ->getRawSql();
+    ->getDistribList()
+    ->getUniqueStatistic()
+    ->getRawSql();
 ```
 Now you might wonder what it's doing. Well, it's just unique statistic of downloaded files. The pure sql of it would be like this:
 ```sql
@@ -56,6 +54,20 @@ class Files extends \SuQL
       UniqueStatistic::class => ['id' => 'fileId'],
     ];
   }
+
+  public function getDistribList()
+  {
+    $this->field(['type' => 'version'], ['distrib'])
+         ->field(['type' => 'caption'], ['distrib_caption']);
+
+    return $this;
+  }
+
+  public function getUniqueStatistic()
+  {
+    $this->join(UniqueStatistic::class)
+           ->field(['fileId' => 'cnt'], ['group', 'count']);
+  }
 }
 ```
 ```php
@@ -104,35 +116,3 @@ class SQLFileTypeModifier
   }
 }
 ```
-Now we get everything from ```Files``` just like this
-```php
-Files::find();
-```
-Filter by file's type modifier we've just made to have distrib only
-```php
-Files::find()
-    ->field(['type' => 'version'], ['distrib']);
-```
-To be nice looking we add the caption for each type by using the extension of the case modifier we've just created
-```php
-Files::find()
-    ->field(['type' => 'version'], ['distrib'])
-    ->field(['type' => 'caption'], ['distrib_caption']);
-```
-Now join this list of files with the view of unique statistic like this:
-```php
-Files::find()
-    ->field(['type' => 'version'], ['distrib'])
-    ->field(['type' => 'caption'], ['distrib_caption']);
-  ->join(UniqueStatistic::class);
-```
-Now to get the actual numbers of downloaded files we have to group by the file's id field and calc the count by using the build-in modifiers ```group``` and ```count``` like this:
-```php
-Files::find()
-    ->field(['type' => 'version'], ['distrib'])
-    ->field(['type' => 'caption'], ['distrib_caption'])
-    ->field(['id' => 'cnt'], ['group', 'count'])
-  ->join(UniqueStatistic::class)
-  ->getRawSql();
-```
-And that's how it's done!
