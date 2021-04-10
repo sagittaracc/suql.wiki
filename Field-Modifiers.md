@@ -58,5 +58,14 @@ User::find()
 ```sql
 select users.name from users
 ```
+### Inline modifiers
+```php
+User::find()->field('id', function($ofield){
+    $ofield->getOSelect()->addWhere("{$ofield->getField()} > 5");
+})->getRawSql();
+```
+```sql
+select users.id from users where users.id > 5
+```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Use-Views)
 [Next >](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
