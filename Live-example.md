@@ -2,8 +2,8 @@ This is what the real live example looks like:
 ```php
 Files::find()
     ->getDistribList()
+        ->field(['id' => 'cnt'], ['group', 'count'])
     ->join(UniqueStatistic::class)
-        ->field(['fileId' => 'cnt'], ['group', 'count'])
     ->getRawSql();
 ```
 Now you might wonder what it's doing. Well, it's just unique statistic of downloaded files. The pure sql of it would be like this:
