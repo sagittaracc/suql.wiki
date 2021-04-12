@@ -19,6 +19,13 @@ User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
 ```sql
 select users.id as uid, users.name as uname from users
 ```
+### Limit
+```php
+User::find()->limit(0, 3)->getRawSql();
+```
+```sql
+select * from users limit 3
+```
 ### Select raw expressions
 ```php
 RawSuQL::find()->field('2 * 2')->getRawSql();
