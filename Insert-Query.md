@@ -19,3 +19,11 @@ $user->getRawSql();
 ```sql
 insert into users (id,name) values (:id,:name)
 ```
+### Execute Insert queries
+```php
+$user = new UserDb([
+    'id' => 0,
+    'login' => 'user'
+]);
+$user->save();
+```
