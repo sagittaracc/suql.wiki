@@ -1,20 +1,20 @@
 ### Insert values
 ```php
-$user = new User();
-
-$user->insert([
+$user = new User([
     'id' => 1,
     'name' => 'Yuriy',
-])->getRawSql();
+]);
+
+$user->getRawSql();
 ```
 ```sql
 insert into users (id,name) values (1,'Yuriy')
 ```
 ### Insert with placeholder
 ```php
-$user = new User();
+$user = new User(['id', 'name']);
 
-$user->insert(['id', 'name'])->getRawSql();
+$user->getRawSql();
 ```
 ```sql
 insert into users (id,name) values (:id,:name)
