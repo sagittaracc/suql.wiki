@@ -90,8 +90,8 @@ public function search($params)
   }
 
   if ($this->Phone)
-    $query->field(['Pure_Phone' => 'Pure_Phone'], [
-      'where' => ['$ like :Pure_Phone'],
+    $query->field('Pure_Phone', [
+      'having' => ['$ like :Pure_Phone'],
     ], false);
 
   return new ArrayDataProvider([
