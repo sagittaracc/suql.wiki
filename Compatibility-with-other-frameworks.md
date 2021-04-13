@@ -94,7 +94,7 @@ public function search($params)
   }
 
   return new ArrayDataProvider([
-    'allModels' => $query->execute([':pure_phone' => $this->Phone]),
+    'allModels' => $query->fetchAll([':pure_phone' => $this->Phone]),
     'sort' => [],
     'pagination' => [
       'pageSize' => 5,
