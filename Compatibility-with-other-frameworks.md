@@ -35,7 +35,11 @@ class UsersView extends \SuQL
   {
     return Users::find()
              ->field('*')
-             ->field(['Phone' => 'Pure_Phone'], ['strip_double_spaces', 'clean_phone']);
+             ->field(['Phone' => 'Pure_Phone'], [
+               'strip_double_spaces' => [],
+               'clean_phone' => [],
+               'filter' => ['like', ':pure_phone'],
+             ]);
   }
 }
 ```
@@ -89,15 +93,8 @@ public function search($params)
     return [];
   }
 
-  if ($this->Phone)
-    $query->field('Pure_Phone', [
-      'having' => ['$ like :Pure_Phone'],
-    ], false);
-
   return new ArrayDataProvider([
-    'allModels' => \Yii::$app->db->createCommand($query->getRawSql())
-                                 ->bindValue(':Pure_Phone', "%$this->Phone%")
-                                 ->queryAll(),
+    'allModels' => $query->execute([':pure_phone' => $this->Phone]),
     'sort' => [],
     'pagination' => [
       'pageSize' => 5,
