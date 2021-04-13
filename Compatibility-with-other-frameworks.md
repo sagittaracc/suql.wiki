@@ -1,4 +1,4 @@
-SuQL can work by itself, but just in case you are also using some others frameworks it is possible make them work together.
+SuQL can work by itself, but just in case you are also using some other frameworks it is possible make them work together.
 
 ### Yii2
 This is how you do it with Yii2. We have the ```Users``` table. We need to print the Yii2 DataGrid with the data and filter it by phone. The problem is a phone can be stored in many different ways, so we need to strip the phone number from trash symbols. For that we create a view called ```SuQLUsersView```.
