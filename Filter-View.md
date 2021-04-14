@@ -20,7 +20,7 @@ class FilterUserGroupView extends \PDOSuQL
 ### Filter by passing a value
 ```php
 $query = FilterUserGroupView::find();
-$data = $query->fetchAll([':uid' => 2]);
+$data = $query->fetchAll([':uid' => 1]);
 ```
 ### Do not filter by passing null
 ```php
