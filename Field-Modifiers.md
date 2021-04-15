@@ -68,4 +68,4 @@ User::find()->field('id', function($ofield){
 select users.id from users where users.id > 5
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Use-Views)
-[Next >](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
+[Next >](https://github.com/sagittaracc/suql/wiki/Filter-View)
