@@ -116,3 +116,4 @@ GridView::widget([
   ],
 ]);
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Execute-queries)
