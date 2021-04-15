@@ -31,3 +31,5 @@ $data = $query->fetchAll([
     ':groupname' => null,
 ]);
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Field-Modifiers)
+[Next >](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
