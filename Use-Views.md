@@ -10,13 +10,15 @@ inner join groups on user_group.group_id = groups.id
 
 ### Nested View
 ```php
-SubUserGroupView::find()->getRawSql();
+SubUserGroupView::find()->normalize()->getRawSql();
 ```
 ```sql
-select * from (
-  select
+select
     app_model_UserGroupView.id,
     app_model_UserGroupView.name
+from (
+  select
+    *
   from users
   inner join user_group on users.id = user_group.user_id
   inner join groups on user_group.group_id = groups.id
