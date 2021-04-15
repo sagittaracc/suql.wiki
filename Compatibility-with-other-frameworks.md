@@ -14,7 +14,7 @@ class Users extends \SuQL
   }
 }
 ```
-2. Create ```SuQLUsersView```
+2. Create ```UsersView```
 ```php
 namespace backend\components;
 
