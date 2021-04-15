@@ -20,3 +20,5 @@ $user = new UserDb([
 ]);
 $user->save();
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Insert-Query)
+[Next >](https://github.com/sagittaracc/suql/wiki/Compatibility-with-other-frameworks)
