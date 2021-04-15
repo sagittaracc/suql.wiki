@@ -19,3 +19,5 @@ $user->getRawSql();
 ```sql
 insert into users (id,name) values (:id,:name)
 ```
+[< Prev](https://github.com/sagittaracc/suql/wiki/Fetch-data-from-databases)
+[Next >](https://github.com/sagittaracc/suql/wiki/Execute-queries)
