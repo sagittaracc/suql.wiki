@@ -35,10 +35,9 @@ class UsersView extends \SuQL
   {
     return Users::find()
              ->field('*')
-             ->field(['Phone' => 'Pure_Phone'], [
+             ->field(['Phone' => 'pure_phone'], [
                'strip_double_spaces' => [],
                'clean_phone' => [],
-               'filter' => ['like', ':pure_phone'],
              ]);
   }
 }
@@ -86,6 +85,8 @@ public function actionUsers()
 public function search($params)
 {
   $query = SuQLUsersView::find();
+
+  $query->filter('pure_phone', ['like', ':pure_phone']);
 
   $this->load($params);
 
