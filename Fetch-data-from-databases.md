@@ -18,3 +18,4 @@ class Product extends PDOSuQL
 Product::find()->fetch();
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Extend-SuQL)
+[Next >](https://github.com/sagittaracc/suql/wiki/Insert-Query)
