@@ -1,4 +1,4 @@
-### Insert Query (Just a raw query) - extend the model from \SuQL
+### Insert Query
 ```php
 $user = new User([
     'id' => 1,
@@ -18,13 +18,4 @@ $user->getRawSql();
 ```
 ```sql
 insert into users (id,name) values (:id,:name)
-```
-### Safe insert - extend the model from \PDOSuQL
-```php
-$user = new UserDb([
-    'id' => 0,
-    'login' => 'user'
-]);
-
-$user->save();
 ```
