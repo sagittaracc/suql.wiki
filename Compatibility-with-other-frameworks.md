@@ -80,11 +80,11 @@ public function actionUsers()
   ]);
 }
 ```
-5. In the ```UsersSearch``` we are going to use the ```SuQLUsersView``` we have just created
+5. In the ```UsersSearch``` we are going to use the ```UsersView``` we have just created
 ```php
 public function search($params)
 {
-  $query = SuQLUsersView::find();
+  $query = UsersView::find();
 
   $query->filter('pure_phone', ['like', ':pure_phone']);
 
