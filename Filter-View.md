@@ -2,9 +2,7 @@
 ```php
 namespace app\model;
 
-use \SuQL;
-
-class UsersView extends SuQL
+class UsersView extends \PDOSuQL
 {
   public function view()
   {
