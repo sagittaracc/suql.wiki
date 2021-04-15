@@ -18,37 +18,18 @@ class UsersView extends SuQL
   }
 }
 ```
-- Create a View to define how we are going to filter it
-```php
-namespace app\model;
-
-class FilterUsersView extends \PDOSuQL
-{
-  protected $dbname = 'test';
-  public function view()
-  {
-    return UsersView::find();
-  }
-
-  public function normalize()
-  {
-    $this->setCurrentModel(UsersView::class)
-         ->filter('uid', ['equal', ':uid'])
-         // ->filter('username', ['like', ':username'])
-         ->filter('gid', ['equal', ':gid']);
-         // ->filter('groupname', ['like', ':groupname']);
-
-    return $this;
-  }
-}
-```
 ### Filter by passing a value or null to not filter
 ```php
-$query = FilterUsersView::find()->normalize();
+$query = UsersView::find()
+             ->filter('uid', ['equal', ':uid'])
+             ->filter('username', ['like', ':username'])
+             ->filter('gid', ['equal', ':gid']);
+             ->filter('groupname', ['like', ':groupname']);
+
 $data = $query->fetchAll([
-   ':uid' => null,
-   ':username' => null,
-   ':gid' => null,
-   ':groupname' => null,
+    ':uid' => 1,
+    ':username' => null,
+    ':gid' => null,
+    ':groupname' => null,
 ]);
 ```
