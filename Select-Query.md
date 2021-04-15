@@ -7,14 +7,14 @@ select * from users
 ```
 ### Select specific fields
 ```php
-User::find()->select(['id', 'name'])->getRawSql();
+User::find()->field('id')->field('name')->getRawSql();
 ```
 ```sql
 select users.id, users.name from users
 ```
 ### Aliases for the fields
 ```php
-User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
+User::find()->field(['id' => 'uid'])->field(['name' => 'uname'])->getRawSql();
 ```
 ```sql
 select users.id as uid, users.name as uname from users
