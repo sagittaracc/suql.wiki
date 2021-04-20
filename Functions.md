@@ -1,8 +1,6 @@
 ```php
 User::find()
-        ->field('id', [
-          'max'
-        ])
+        ->max('id')
         ->getRawSql();
 ```
 ```sql
