@@ -19,17 +19,12 @@ class UsersView extends \PDOSuQL
 ### Filter by passing a value or null to not filter
 ```php
 $query = UsersView::find()
-             ->filter('uid', ['equal', ':uid'])
-             ->filter('username', ['like', ':username'])
-             ->filter('gid', ['equal', ':gid']);
-             ->filter('groupname', ['like', ':groupname']);
+             ->filter('uid', ['equal', 1])
+             ->filter('username', ['like', null])
+             ->filter('gid', ['equal', null]);
+             ->filter('groupname', ['like', null]);
 
-$data = $query->fetchAll([
-    ':uid' => 1,
-    ':username' => null,
-    ':gid' => null,
-    ':groupname' => null,
-]);
+$data = $query->fetchAll();
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Field-Modifiers)
 [Next >](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
