@@ -21,16 +21,14 @@ group by groups.name
 ### Using the where modifier to filter the data
 ```php
 User::find()
-        ->field('id', [
-            'where' => ['$ mod 2 = 0']
-        ])
-        ->field(['name' => 'userName'])
+        ->select(['id', 'name'])
+        ->where('id', '$ mod 2 = 0')
         ->getRawSql();
 ```
 ```sql
 select
     users.id,
-    users.name as userName
+    users.name
 from users
 where users.id mod 2 = 0
 ```
