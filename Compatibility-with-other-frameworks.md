@@ -36,8 +36,8 @@ class UsersView extends \SuQL
     return Users::find()
              ->field('*')
              ->field(['Phone' => 'pure_phone'], [
-               'strip_double_spaces' => [],
-               'clean_phone' => [],
+               'strip_double_spaces',
+               'clean_phone',
              ]);
   }
 }
