@@ -7,12 +7,16 @@ class UsersView extends \PDOSuQL
   public function view()
   {
     return User::find()
-               ->field(['id' => 'uid'])
-               ->field(['login' => 'username'])
+               ->select([
+                 'id' => 'uid',
+                 'login' => 'username'
+               ])
              ->join(UserGroup::class)
              ->join(Group::class)
-               ->field(['id' => 'gid'])
-               ->field(['name' => 'group_name']);
+               ->select([
+                 'id' => 'gid',
+                 'name' => 'group_name'
+               ]);
   }
 }
 ```
