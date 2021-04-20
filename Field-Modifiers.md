@@ -37,9 +37,7 @@ where users.id mod 2 = 0
 ### Using the filter modifier which filters data if it's not null
 ```php
 User::find()
-        ->field('name', [
-          'filter' => ['like', 'yuriy']
-        ])
+        ->filter('name', ['like', 'yuriy'])
         ->getRawSql();
 ```
 ```sql
@@ -50,9 +48,7 @@ where users.name like '%yuriy%'
 ```
 ```php
 User::find()
-        ->field('name', [
-          'filter' => ['like', null]
-        ])
+        ->filter('name', ['like', null])
         ->getRawSql();
 ```
 ```sql
