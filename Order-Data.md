@@ -1,9 +1,9 @@
 ```php
 User::find()
-        ->field('id', [
-          'asc'
+        ->orderBy([
+          'id' => 'asc',
+          'name' => 'desc'
         ])
-        ->field('name')
         ->getRawSql();
 ```
 ```sql
@@ -11,7 +11,7 @@ select
     users.id,
     users.name
 from users
-order by users.id asc
+order by users.id asc, users.name desc
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Query-Modifiers)
 [Next >](https://github.com/sagittaracc/suql/wiki/Functions)
