@@ -2,11 +2,8 @@
 ```php
 User::find()->join(UserGroup::class)
             ->join(Group::class)
-                ->field('name')
-                ->field(['name' => 'count'], [
-                    'group',
-                    'count',
-                ])
+                ->groupBy('name')
+                ->countBy(['name' => 'count'])
                 ->getRawSql();
 ```
 ```sql
