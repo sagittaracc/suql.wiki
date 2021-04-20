@@ -86,16 +86,16 @@ public function search($params)
 {
   $query = UsersView::find();
 
-  $query->filter('pure_phone', ['like', ':pure_phone']);
-
   $this->load($params);
 
   if (!$this->validate()) {
     return [];
   }
 
+  $query->filter('pure_phone', ['like', $this->Phone]);
+
   return new ArrayDataProvider([
-    'allModels' => $query->fetchAll([':pure_phone' => $this->Phone]),
+    'allModels' => $query->fetchAll(),
     'sort' => [],
     'pagination' => [
       'pageSize' => 5,
