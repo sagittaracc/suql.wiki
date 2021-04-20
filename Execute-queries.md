@@ -4,9 +4,9 @@
 UserDb::find()
     ->select(['id', 'login', 'password', 'role'])
     ->field('id', [
-        'equal' => [':id']
+        'equal' => [1]
     ], false)
-    ->fetchAll([':id' => 1]);
+    ->fetchAll();
 ```
 #### Fetch one
 ```php
