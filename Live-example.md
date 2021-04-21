@@ -2,7 +2,8 @@ This is what the real live example looks like:
 ```php
 Files::find()
     ->getDistribList()
-        ->field(['id' => 'cnt'], ['group', 'count'])
+        ->groupBy('id')
+        ->countBy(['id' => 'cnt'])
     ->join(UniqueStatistic::class)
     ->getRawSql();
 ```
