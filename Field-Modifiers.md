@@ -16,6 +16,7 @@ inner join groups on user_group.group_id = groups.id
 group by groups.name
 ```
 ### Using the where modifier to filter the data
+#### Raw WHERE
 ```php
 User::find()
         ->select(['id', 'name'])
@@ -28,6 +29,29 @@ select
     users.name
 from users
 where id mod 2 = 0
+```
+#### Using Equal modifier
+```php
+User::find()
+        ->select(['id', 'name'])
+        ->where([
+          'id' => 1,
+          'name' => 'users',
+        ])
+        ->getRawSql(),
+```
+```sql
+select users.id, users.name from users where users.id = 1 and users.name = 'users'
+```
+#### Using custom modifier
+```php
+User::find()
+        ->select(['id', 'name'])
+        ->where(['id', 'greater', [1]])
+        ->getRawSql(),
+```
+```sql
+select users.id, users.name from users where users.id > 1
 ```
 ### Using the filter modifier which filters data if it's not null
 ```php
