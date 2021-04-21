@@ -19,7 +19,7 @@ group by groups.name
 ```php
 User::find()
         ->select(['id', 'name'])
-        ->where('id', '$ mod 2 = 0')
+        ->where('id mod 2 = 0')
         ->getRawSql();
 ```
 ```sql
@@ -27,7 +27,7 @@ select
     users.id,
     users.name
 from users
-where users.id mod 2 = 0
+where id mod 2 = 0
 ```
 ### Using the filter modifier which filters data if it's not null
 ```php
