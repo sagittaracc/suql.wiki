@@ -14,10 +14,14 @@ select users.id, users.name from users
 ```
 ### Aliases for the fields
 ```php
-User::find()->select(['id' => 'uid', 'name' => 'uname'])->getRawSql();
+User::find()
+        ->select([
+          'id' => 'uid',
+          'name'
+        ])->getRawSql();
 ```
 ```sql
-select users.id as uid, users.name as uname from users
+select users.id as uid, users.name from users
 ```
 ### Limit
 ```php
