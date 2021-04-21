@@ -3,9 +3,7 @@
 ```php
 UserDb::find()
     ->select(['id', 'login', 'password', 'role'])
-    ->field('id', [
-        'equal' => [1]
-    ], false)
+    ->where(['id', 'equal', [1]])
     ->fetchAll();
 ```
 #### Fetch one
