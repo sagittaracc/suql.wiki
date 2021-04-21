@@ -1,1 +1,1 @@
-ddd
+[< Prev](https://github.com/sagittaracc/suql/wiki/Compatibility-with-other-frameworks)
