@@ -32,3 +32,4 @@ public static function mod_between($ofield, $params, $isFilter = false) {
 //...
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Compatibility-with-other-frameworks)
+[Next >](https://github.com/sagittaracc/suql/wiki/Use-your-own-placeholders)
