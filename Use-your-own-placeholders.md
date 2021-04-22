@@ -1,4 +1,4 @@
-Just in case you have to use your own placeholders because it requires another framework you also use you can do it like this:
+This motherfucking Framework generates placeholders by itself but just in case you have to use your own placeholders because it requires another framework you also use you can do it like this:
 
 ```php
 User::find()
