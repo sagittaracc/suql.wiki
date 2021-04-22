@@ -23,6 +23,17 @@ User::find()
 ```sql
 select users.id as uid, users.name from users
 ```
+### Inline modifiers via SuQLModifier constructor
+```php
+User::find()
+        ->select([
+          'name',
+          (new SuQLModifier('max'))->applyTo(['id' => 'max'])
+        ])->getRawSql()
+```
+```sql
+select users.name, max(users.id) as max from users
+```
 ### Limit
 ```php
 User::find()->limit(0, 3)->getRawSql();
