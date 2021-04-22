@@ -28,11 +28,11 @@ select users.id as uid, users.name from users
 User::find()
         ->select([
           'name',
-          (new SuQLModifier('max'))->applyTo(['id' => 'max'])
+          (new SuQLModifier('max'))->applyTo('id')
         ])->getRawSql()
 ```
 ```sql
-select users.name, max(users.id) as max from users
+select users.name, max(users.id) from users
 ```
 ### Limit
 ```php
