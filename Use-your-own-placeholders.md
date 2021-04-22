@@ -1,1 +1,12 @@
-ddd
+Just in case you have to use your own placeholder because it requires another framework you also use you can do it like this:
+
+```php
+User::find()
+        ->field('id', [
+          'greater' => [new SuQLPlaceholder('id')]
+        ])
+        ->getRawSql(),
+```
+```sql
+select users.id from users where users.id > :id
+```
