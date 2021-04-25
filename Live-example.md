@@ -1,11 +1,6 @@
 This is what the real live example looks like:
 ```php
-Files::find()
-    ->getDistribList()
-        ->groupBy('id')
-        ->countBy(['id' => 'cnt'])
-    ->join(UniqueStatistic::class)
-    ->getRawSql();
+Files::find()->getUniqueStatistic()->getRawSql();
 ```
 Now you might wonder what it's doing. Well, it's just unique statistic of downloaded files. The pure sql of it would be like this:
 ```sql
@@ -64,6 +59,16 @@ class Files extends \SuQL
      */
     $this->field(['type' => 'version'], ['distrib'])
          ->field(['type' => 'caption'], ['distrib_caption']);
+
+    return $this;
+  }
+
+  public function getUniqueStatistic()
+  {
+    $this->getDistribList()
+           ->groupBy('id')
+           ->countBy(['id' => 'cnt'])
+         ->join(UniqueStatistic::class);
 
     return $this;
   }
