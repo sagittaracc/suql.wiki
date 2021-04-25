@@ -27,7 +27,7 @@ Let's see how it's done.
 
 We have to define two models: ```Files``` and ```Statistic```. Those are our tables in database.
 ```php
-class Files extends \SuQL
+class Files extends \SuQLTable
 {
   protected function modifierList()
   {
@@ -75,7 +75,7 @@ class Files extends \SuQL
 }
 ```
 ```php
-class Statistic extends \SuQL
+class Statistic extends \SuQLTable
 {
   public function table()
   {
@@ -85,7 +85,7 @@ class Statistic extends \SuQL
 ```
 Now to be ready to continue we have to define ```UniqueStatistic``` view just like this:
 ```php
-class UniqueStatistic extends \SuQL
+class UniqueStatistic extends \SuQLView
 {
   public function view()
   {
