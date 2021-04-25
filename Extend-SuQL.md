@@ -2,9 +2,7 @@
 ```php
 namespace app\model;
 
-use \SuQL;
-
-class User extends \SuQL
+class User extends \SuQLTable
 {
   // Use owr own modifiers
   protected function modifierList()
