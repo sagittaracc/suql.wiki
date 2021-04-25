@@ -1,9 +1,7 @@
 ```php
 namespace app\model;
 
-use \PDOSuQL;
-
-class Product extends PDOSuQL
+class Product extends \PDOSuQLTable
 {
   protected $driver = 'mysql';
   protected $dbname = 'store';
