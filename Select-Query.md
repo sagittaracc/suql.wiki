@@ -54,4 +54,18 @@ User::find()->field('id')->raw('2 * 2')->getRawSql();
 ```sql
 select users.id, 2 * 2 from users
 ```
+### Stored procedures
+```php
+SuQLProcedure::find('setSomething')->params(1, 2, 3)->getRawSql();
+```
+```sql
+call setSomething(1,2,3)
+```
+### Stored functions
+```php
+SuQLFunction::find('getSomething')->params(1, 2, 3)->getRawSql();
+```
+```sql
+select getSomething(1,2,3)
+```
 [Next >](https://github.com/sagittaracc/suql/wiki/Join-Query)
