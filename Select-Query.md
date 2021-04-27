@@ -43,7 +43,7 @@ select * from users limit 3
 ```
 ### Select raw expressions
 ```php
-RawSuQL::find()->field('2 * 2')->getRawSql();
+RawSuQL::select()->field('2 * 2')->getRawSql();
 ```
 ```sql
 select 2 * 2
