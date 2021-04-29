@@ -112,7 +112,9 @@ public static function mod_test_case($ofield, $params)
         ]
     ], $ofield, $params);
 }
-// ...
+/**
+ * Somewhere in your code you use that modifier like this
+ */
  User::find()->field('id', ['test_case'])->getRawSql()
 ```
 ```sql
