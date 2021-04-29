@@ -82,5 +82,37 @@ User::find()->field('id', function($ofield){
 ```sql
 select users.id from users where users.id > 5
 ```
+### CASE WHEN Operator
+```php
+SuQLCaseModifier::parse([
+    [
+        [$fieldName, '$ = 1'],
+        'admin',
+    ],
+    [
+        [$fieldName, '$ = 2'],
+        'user',
+    ],
+    [
+        '$1 and $2' => [
+            [$fieldName, '$ > 3'],
+            [$anotherFieldName, '$ < 10', '%t.%n']
+        ],
+        'guest'
+    ],
+    [
+        'nobody'
+    ]
+], $ofield, $params);
+```
+```sql
+select case
+        when users.id = 1 then 'admin'
+        when users.id = 2 then 'user'
+        when users.id > 3 and groups.id < 10 then 'guest'
+        else 'nobody'
+    end
+from users
+```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Use-Views)
 [Next >](https://github.com/sagittaracc/suql/wiki/Filter-View)
