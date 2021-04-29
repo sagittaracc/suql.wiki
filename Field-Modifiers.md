@@ -112,6 +112,8 @@ public static function mod_test_case($ofield, $params)
         ]
     ], $ofield, $params);
 }
+// ...
+ User::find()->field('id', ['test_case'])->getRawSql()
 ```
 ```sql
 select case
