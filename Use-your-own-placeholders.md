@@ -11,3 +11,4 @@ User::find()
 select users.id from users where users.id > :id
 ```
 [< Prev](https://github.com/sagittaracc/suql/wiki/Complex-WHERE-Conditions)
+[Next >](https://github.com/sagittaracc/suql/wiki/Expressions-and-Conditions)
